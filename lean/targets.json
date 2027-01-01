@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "ed40ca80bda6b3c060446538c56e8ac6ce5dc7ac28491a13f6c02665de642d5c",
-      "source": {
-        "revision": "512436fe9df38b5a9dbb4adce7091358ffa5c888",
-        "path": "README.md",
-        "sha256": "1f91d3594e7242098897a9c7b44a53a58bd8ff97371ed3a2352170be56ac1298",
-        "authors": [
-          "Petr Vojtěchovský",
-          "Seung Yeop Yang"
-        ],
-        "locator": "Section 6, Problem 6.2, page 14 of the first preprint.",
-        "prior_credit": "Vojtěchovský and Yang asked for both limits in 2019. Saki and Faghihi proved that both are one in 2026, in Corollary 1.2 of their preprint using Theorem 1.1."
-      },
       "reading": {
         "en": {
           "statement": "Let $r(n)$ and $q(n)$ be the numbers of isomorphism classes of racks and quandles of order $n$, respectively. Write $r_2(n)$ and $q_2(n)$ for the respective numbers of two-reductive classes. As $n$ runs through all positive integers, prove both limits.\n\n$$\n\\lim_{n\\to\\infty}\\frac{r_2(n)}{r(n)}=1,\\qquad\n\\lim_{n\\to\\infty}\\frac{q_2(n)}{q(n)}=1.\n$$",
@@ -36,7 +23,44 @@
           "title": "预发布测试用题｜二约化架和扭结代数所占比例的极限",
           "value": "沿用左平移和同构类计数约定，分别核验两个极限的准确数值。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Order one is included by the shift. The right projection operation is a quandle and a rack at every positive order and satisfies two-reductivity. Both denominators are positive.",
+        "correspondence": {
+          "conclusion": "Each of the two real proportions tends to one along all positive orders. The two limits are required conjunctively.",
+          "correspondence": "The count is the natural cardinality of the quotient by relabelling. The same laws appear in each denominator and the two-reductive restriction is added only to its numerator. The one-step reindexing covers exactly the positive orders.",
+          "definitions": "The carrier is Fin of the given positive order. A rack has bijective left translations and is left self-distributive. A quandle adds idempotence. The two-reductive identity has four universally quantified arguments.",
+          "hypotheses": "No connectedness or other restriction is imposed on either family. All positive orders contribute and permutations identify exactly isomorphic operations.",
+          "reviewer": "site-review--op8JlOFohcN5-5ruBeYXarTRwlDeuYjlllx4Q5xvUk",
+          "scope": "The original question is answered under the isomorphism convention. Rates and the additional inner automorphism conclusion of the later corollary are outside this target.",
+          "source_statement": "Problem 6.2 in Section 6 of the 2019 preprint asks for both limits. Corollary 1.2 on page two of the 2026 preprint states both values explicitly."
+        },
+        "dependencies": "The target pins Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. It uses Function.Bijective, Equiv.Perm, Setoid, Quotient, Nat.card and Filter.Tendsto. The cited solution is a literature reference.",
+        "domains": "Every finite nonempty carrier admits a bijection with Fin of its size. Every isomorphism between two operations on that carrier is a permutation, so the quotient counts the required classes.",
+        "evidence": {
+          "audit_sha256": "f5a8e08dbc9c2caca673e5e4f45482c2516e82f0fdc1e9a2a5fffb466218e464",
+          "owner_pull_request": 1,
+          "proposal_sha256": "28adb3c8909d61cc46e2dae4800719867abac19952fa411018f2eef9adb8c19d"
+        },
+        "nonvacuity": "The projection example gives a class for each family at every index. Both Tendsto statements require a specific real value and neither can be discharged by choosing an optional answer.",
+        "preparer": "site-publication-512436fe9df38b5a9dbb4adce7091358ffa5c888",
+        "reviewer": "site-review--op8JlOFohcN5-5ruBeYXarTRwlDeuYjlllx4Q5xvUk",
+        "source_sha256": "1f91d3594e7242098897a9c7b44a53a58bd8ff97371ed3a2352170be56ac1298",
+        "target_digest": "ed40ca80bda6b3c060446538c56e8ac6ce5dc7ac28491a13f6c02665de642d5c"
+      },
+      "source": {
+        "authors": [
+          "Petr Vojtěchovský",
+          "Seung Yeop Yang"
+        ],
+        "locator": "Section 6, Problem 6.2, page 14 of the first preprint.",
+        "path": "README.md",
+        "prior_credit": "Vojtěchovský and Yang asked for both limits in 2019. Saki and Faghihi proved that both are one in 2026, in Corollary 1.2 of their preprint using Theorem 1.1.",
+        "revision": "512436fe9df38b5a9dbb4adce7091358ffa5c888",
+        "sha256": "1f91d3594e7242098897a9c7b44a53a58bd8ff97371ed3a2352170be56ac1298"
+      },
+      "state": "ready",
+      "target_digest": "ed40ca80bda6b3c060446538c56e8ac6ce5dc7ac28491a13f6c02665de642d5c"
     }
   }
 }
