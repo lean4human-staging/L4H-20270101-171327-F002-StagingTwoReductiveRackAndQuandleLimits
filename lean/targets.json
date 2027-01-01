@@ -9,5 +9,34 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human-staging/L4H-20270101-171327-F002-StagingTwoReductiveRackAndQuandleLimits",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "ed40ca80bda6b3c060446538c56e8ac6ce5dc7ac28491a13f6c02665de642d5c",
+      "source": {
+        "revision": "512436fe9df38b5a9dbb4adce7091358ffa5c888",
+        "path": "README.md",
+        "sha256": "1f91d3594e7242098897a9c7b44a53a58bd8ff97371ed3a2352170be56ac1298",
+        "authors": [
+          "Petr Vojtěchovský",
+          "Seung Yeop Yang"
+        ],
+        "locator": "Section 6, Problem 6.2, page 14 of the first preprint.",
+        "prior_credit": "Vojtěchovský and Yang asked for both limits in 2019. Saki and Faghihi proved that both are one in 2026, in Corollary 1.2 of their preprint using Theorem 1.1."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $r(n)$ and $q(n)$ be the numbers of isomorphism classes of racks and quandles of order $n$, respectively. Write $r_2(n)$ and $q_2(n)$ for the respective numbers of two-reductive classes. As $n$ runs through all positive integers, prove both limits.\n\n$$\n\\lim_{n\\to\\infty}\\frac{r_2(n)}{r(n)}=1,\\qquad\n\\lim_{n\\to\\infty}\\frac{q_2(n)}{q(n)}=1.\n$$",
+          "title": "Staging test of the limiting proportions of two-reductive racks and quandles",
+          "value": "Verify both exact limits using isomorphism classes and the original left-translation convention."
+        },
+        "zh": {
+          "statement": "设 $r(n)$ 和 $q(n)$ 分别为 $n$ 阶架（rack）和扭结代数（quandle）的同构类数，$r_2(n)$ 和 $q_2(n)$ 分别为其中二约化同构类的数目。当 $n$ 取遍正整数时，证明以下两个极限。\n\n$$\n\\lim_{n\\to\\infty}\\frac{r_2(n)}{r(n)}=1,\\qquad\n\\lim_{n\\to\\infty}\\frac{q_2(n)}{q(n)}=1.\n$$",
+          "title": "预发布测试用题｜二约化架和扭结代数所占比例的极限",
+          "value": "沿用左平移和同构类计数约定，分别核验两个极限的准确数值。"
+        }
+      }
+    }
+  }
 }
