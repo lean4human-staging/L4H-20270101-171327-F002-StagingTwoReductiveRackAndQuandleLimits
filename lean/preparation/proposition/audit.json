@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For a singleton the unique operation satisfies every law. The carrier never has size zero because each sequence uses index plus one.",
+      "clause": "algebra",
+      "conclusion": "The four-variable identity is equivalent to the three-variable version used by Saki and Faghihi. Setting the other left argument to the common right argument and using left self-distributivity gives that form, and the converse follows by equality.",
+      "definitions": "The Lean predicates for racks, idempotence and two-reductivity reproduce the left-translation convention and equation 1.1 in the original paper.",
+      "dependencies": "Only the explicitly stated algebraic identities and Function.Bijective are needed here. The equivalence is also recorded on page two of the 2019 preprint.",
+      "hypotheses": "The quandle counts add the idempotent law to all rack laws. Neither definition adds a connectedness or transitivity condition.",
+      "nonvacuity": "The right projection operation gives identity left translations, left distributivity, idempotence and the required two-reductive identity.",
+      "quantifiers": "The laws hold for all elements of a nonempty carrier. The left translation is bijective for every fixed first argument, and all four variables range independently in the reduction law.",
+      "scope_and_credit": "The original authors supply the definitions. The later authors use an equivalent rack identity with one fewer quantified variable.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton operation contributes one class in each count. Two distinct label choices cannot inflate the count because the quotient identifies them.",
+      "clause": "classes",
+      "conclusion": "Nat.card of the quotient counts one item per isomorphism class. Replacing the law with its conjunction with two-reductivity counts the corresponding numerator.",
+      "definitions": "The quotient identifies precisely isomorphic tables. Identity, inverse and composition witness the required equivalence properties in Lean.",
+      "dependencies": "The table subtype, the local Setoid and Nat.card implement the counting operation. The correspondence needs no enumeration oracle.",
+      "hypotheses": "A finite carrier of the required size is relabelled by Fin. Every product-preserving bijection between these copies is represented by a permutation.",
+      "nonvacuity": "At each positive order there is at least the projection class. There are finitely many binary tables and the quotient is finite as well.",
+      "quantifiers": "At each fixed order the underlying set of tables includes all operations satisfying the chosen law. The relation asks for some permutation preserving all products.",
+      "scope_and_credit": "Both papers count isomorphism classes at each order. In particular the later paper supplies the values under the same convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A finite shift of the natural index preserves the limiting value. The shift starts at order one and avoids any empty-carrier convention.",
+      "clause": "limits",
+      "conclusion": "The final conjunction independently requires convergence to the real number one for both sequences, reproducing the two exact values stated in Corollary 1.2.",
+      "definitions": "The natural counts are cast to real numbers before division. The first ratio uses racks and the second uses racks with idempotence in both counts.",
+      "dependencies": "Filter.Tendsto, Filter.atTop and the real neighbourhood filter express the two limits. Theorem 1.1 and the subsequent corollary supply the cited written solution.",
+      "hypotheses": "Two-reductivity is added in both numerators and the denominators count the entire appropriate family. Each denominator is nonzero at every term.",
+      "nonvacuity": "A test requiring values at one cannot be met by providing two arbitrary optional answers. The later theorem bounds the exceptional proportion exponentially for both families.",
+      "quantifiers": "The sequences use every natural index shifted by one. Filter.atTop expresses convergence along all positive orders, without limiting the order to any subsequence.",
+      "scope_and_credit": "The site attributes the question to Vojtěchovský and Yang and the complete later answer to Saki and Faghihi. The correction makes no claim to a new proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "28adb3c8909d61cc46e2dae4800719867abac19952fa411018f2eef9adb8c19d",
+  "repository": "lean4human-staging/L4H-20270101-171327-F002-StagingTwoReductiveRackAndQuandleLimits",
+  "reviewer_operation": "site-review--op8JlOFohcN5-5ruBeYXarTRwlDeuYjlllx4Q5xvUk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The three clauses cover the entire pair of ratios in Problem 6.2. The algebra uses the same translation convention as both papers, the quotient removes all labelled duplicates and the two separate convergence claims each fix the exact value stated in the later corollary. The later solution has its own reference and authors.",
+  "source_digest": "1f91d3594e7242098897a9c7b44a53a58bd8ff97371ed3a2352170be56ac1298",
+  "target_id": "proposition"
+}

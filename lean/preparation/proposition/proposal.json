@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "On a nonempty set $X$ a binary operation $\\ast$ defines a rack when every left translation $y\\mapsto x\\ast y$ is bijective and $x\\ast(y\\ast z)=(x\\ast y)\\ast(x\\ast z)$ for all elements. A quandle also satisfies $x\\ast x=x$. Two-reductivity means $(x\\ast u)\\ast v=(y\\ast u)\\ast v$ for all $x,y,u,v\\in X$. An isomorphism is a bijection preserving the operation. The operation $x\\ast y=y$ gives a quandle at every positive order, so both denominators are positive.",
+      "id": "algebra",
+      "lean_fragment": "let isRack := fun (n : ℕ) (op : Fin n → Fin n → Fin n) =>\n    (∀ x, Function.Bijective (op x)) ∧\n      (∀ x y z, op x (op y z) = op (op x y) (op x z))\n  let isIdempotent := fun (n : ℕ) (op : Fin n → Fin n → Fin n) =>\n    ∀ x, op x x = x\n  let isTwoReductive := fun (n : ℕ) (op : Fin n → Fin n → Fin n) =>\n    ∀ x y u v, op (op x u) v = op (op y u) v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $r(n)$ and $q(n)$ be the numbers of isomorphism classes of racks and quandles of order $n$, respectively. Write $r_2(n)$ and $q_2(n)$ for the respective numbers of two-reductive classes. As $n$ runs through all positive integers, prove both limits.",
+      "id": "classes",
+      "lean_fragment": "let count := fun (n : ℕ) (law : (Fin n → Fin n → Fin n) → Prop) =>\n    let Table := {op : Fin n → Fin n → Fin n // law op}\n    let preserves := fun (f : Equiv.Perm (Fin n)) (a b : Table) =>\n      ∀ x y, f (a.val x y) = b.val (f x) (f y)\n    let iso : Setoid Table :=\n      { r := fun a b => ∃ f, preserves f a b\n        iseqv := by\n          constructor\n          · intro a\n            exact ⟨Equiv.refl _, fun _ _ => rfl⟩\n          · intro a b hab\n            obtain ⟨f, hf⟩ := hab\n            refine ⟨f.symm, ?_⟩\n            intro x y\n            apply f.injective\n            change f (f.symm (b.val x y)) = f (a.val (f.symm x) (f.symm y))\n            simpa only [Equiv.apply_symm_apply] using (hf (f.symm x) (f.symm y)).symm\n          · intro a b c hab hbc\n            obtain ⟨f, hf⟩ := hab\n            obtain ⟨g, hg⟩ := hbc\n            refine ⟨f.trans g, ?_⟩\n            intro x y\n            change g (f (a.val x y)) = c.val (g (f x)) (g (f y))\n            rw [hf x y, hg (f x) (f y)] }\n    Nat.card (Quotient iso)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\lim_{n\\to\\infty}\\frac{r_2(n)}{r(n)}=1,\\qquad\n\\lim_{n\\to\\infty}\\frac{q_2(n)}{q(n)}=1.\n$$",
+      "id": "limits",
+      "lean_fragment": "let rackProportion : ℕ → ℝ := fun n =>\n    let order := n + 1\n    (count order (fun op => isRack order op ∧ isTwoReductive order op) : ℝ) /\n      (count order (isRack order) : ℝ)\n  let quandleProportion : ℕ → ℝ := fun n =>\n    let order := n + 1\n    let isQuandle := fun op => isRack order op ∧ isIdempotent order op\n    (count order (fun op => isQuandle op ∧ isTwoReductive order op) : ℝ) /\n      (count order isQuandle : ℝ)\n  Filter.Tendsto rackProportion Filter.atTop (nhds (1 : ℝ)) ∧\n    Filter.Tendsto quandleProportion Filter.atTop (nhds (1 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-512436fe9df38b5a9dbb4adce7091358ffa5c888",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes each real limit at one and requires both convergence statements with the original counting convention.",
+      "credit": "Petr Vojtěchovský and Seung Yeop Yang posed Problem 6.2. Amir Saki and Usef Faghihi answered both parts in Corollary 1.2 of their 2026 preprint.",
+      "motivation": "Do two-reductive structures account for almost every rack and almost every quandle when each isomorphism class is counted once?",
+      "statement": "Let $r(n)$ and $q(n)$ be the numbers of isomorphism classes of racks and quandles of order $n$, respectively. Write $r_2(n)$ and $q_2(n)$ for the respective numbers of two-reductive classes. As $n$ runs through all positive integers, prove both limits.\n\n$$\n\\lim_{n\\to\\infty}\\frac{r_2(n)}{r(n)}=1,\\qquad\n\\lim_{n\\to\\infty}\\frac{q_2(n)}{q(n)}=1.\n$$",
+      "title": "Staging test of the limiting proportions of two-reductive racks and quandles"
+    },
+    "zh": {
+      "contribution": "命题明确两个实数极限都是一，分别要求按原文的同构类计数证明收敛。",
+      "credit": "Petr Vojtěchovský 和 Seung Yeop Yang 提出问题六点二。Amir Saki 和 Usef Faghihi 在 2026 年的预印本中以推论一点二回答了两个问题。",
+      "motivation": "按同构类计数时，二约化的结构是否分别占全部架和全部扭结代数的绝大多数？",
+      "statement": "设 $r(n)$ 和 $q(n)$ 分别为 $n$ 阶架（rack）和扭结代数（quandle）的同构类数，$r_2(n)$ 和 $q_2(n)$ 分别为其中二约化同构类的数目。当 $n$ 取遍正整数时，证明以下两个极限。\n\n$$\n\\lim_{n\\to\\infty}\\frac{r_2(n)}{r(n)}=1,\\qquad\n\\lim_{n\\to\\infty}\\frac{q_2(n)}{q(n)}=1.\n$$",
+      "title": "预发布测试用题｜二约化架和扭结代数所占比例的极限"
+    }
+  },
+  "repository": "lean4human-staging/L4H-20270101-171327-F002-StagingTwoReductiveRackAndQuandleLimits",
+  "review_scope": {
+    "boundary_cases": "Order one is included by the shift. The right projection operation is a quandle and a rack at every positive order and satisfies two-reductivity. Both denominators are positive.",
+    "correspondence": {
+      "conclusion": "Each of the two real proportions tends to one along all positive orders. The two limits are required conjunctively.",
+      "correspondence": "The count is the natural cardinality of the quotient by relabelling. The same laws appear in each denominator and the two-reductive restriction is added only to its numerator. The one-step reindexing covers exactly the positive orders.",
+      "definitions": "The carrier is Fin of the given positive order. A rack has bijective left translations and is left self-distributive. A quandle adds idempotence. The two-reductive identity has four universally quantified arguments.",
+      "hypotheses": "No connectedness or other restriction is imposed on either family. All positive orders contribute and permutations identify exactly isomorphic operations.",
+      "reviewer": "site-review--op8JlOFohcN5-5ruBeYXarTRwlDeuYjlllx4Q5xvUk",
+      "scope": "The original question is answered under the isomorphism convention. Rates and the additional inner automorphism conclusion of the later corollary are outside this target.",
+      "source_statement": "Problem 6.2 in Section 6 of the 2019 preprint asks for both limits. Corollary 1.2 on page two of the 2026 preprint states both values explicitly."
+    },
+    "dependencies": "The target pins Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. It uses Function.Bijective, Equiv.Perm, Setoid, Quotient, Nat.card and Filter.Tendsto. The cited solution is a literature reference.",
+    "domains": "Every finite nonempty carrier admits a bijection with Fin of its size. Every isomorphism between two operations on that carrier is a permutation, so the quotient counts the required classes.",
+    "nonvacuity": "The projection example gives a class for each family at every index. Both Tendsto statements require a specific real value and neither can be discharged by choosing an optional answer.",
+    "preparer": "site-publication-512436fe9df38b5a9dbb4adce7091358ffa5c888",
+    "reviewer": "site-review--op8JlOFohcN5-5ruBeYXarTRwlDeuYjlllx4Q5xvUk",
+    "source_sha256": "1f91d3594e7242098897a9c7b44a53a58bd8ff97371ed3a2352170be56ac1298",
+    "target_digest": "ed40ca80bda6b3c060446538c56e8ac6ce5dc7ac28491a13f6c02665de642d5c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Petr Vojtěchovský",
+      "Seung Yeop Yang"
+    ],
+    "locator": "Section 6, Problem 6.2, page 14 of the first preprint.",
+    "path": "README.md",
+    "prior_credit": "Vojtěchovský and Yang asked for both limits in 2019. Saki and Faghihi proved that both are one in 2026, in Corollary 1.2 of their preprint using Theorem 1.1.",
+    "revision": "512436fe9df38b5a9dbb4adce7091358ffa5c888",
+    "sha256": "1f91d3594e7242098897a9c7b44a53a58bd8ff97371ed3a2352170be56ac1298"
+  },
+  "source_digest": "1f91d3594e7242098897a9c7b44a53a58bd8ff97371ed3a2352170be56ac1298",
+  "sources": {
+    "README.md": {
+      "sha256": "1f91d3594e7242098897a9c7b44a53a58bd8ff97371ed3a2352170be56ac1298"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Adapted from Lean4Human 1BEA (Apache-2.0), revision 4f4cbc0e98d3dda01b44baa626a182453cf7a4b0.\n-- Both limits are specified by Saki and Faghihi, Corollary 1.2.\ndef wishpool_target_prop : Prop :=\n  let isRack := fun (n : ℕ) (op : Fin n → Fin n → Fin n) =>\n    (∀ x, Function.Bijective (op x)) ∧\n      (∀ x y z, op x (op y z) = op (op x y) (op x z))\n  let isIdempotent := fun (n : ℕ) (op : Fin n → Fin n → Fin n) =>\n    ∀ x, op x x = x\n  let isTwoReductive := fun (n : ℕ) (op : Fin n → Fin n → Fin n) =>\n    ∀ x y u v, op (op x u) v = op (op y u) v\n  let count := fun (n : ℕ) (law : (Fin n → Fin n → Fin n) → Prop) =>\n    let Table := {op : Fin n → Fin n → Fin n // law op}\n    let preserves := fun (f : Equiv.Perm (Fin n)) (a b : Table) =>\n      ∀ x y, f (a.val x y) = b.val (f x) (f y)\n    let iso : Setoid Table :=\n      { r := fun a b => ∃ f, preserves f a b\n        iseqv := by\n          constructor\n          · intro a\n            exact ⟨Equiv.refl _, fun _ _ => rfl⟩\n          · intro a b hab\n            obtain ⟨f, hf⟩ := hab\n            refine ⟨f.symm, ?_⟩\n            intro x y\n            apply f.injective\n            change f (f.symm (b.val x y)) = f (a.val (f.symm x) (f.symm y))\n            simpa only [Equiv.apply_symm_apply] using (hf (f.symm x) (f.symm y)).symm\n          · intro a b c hab hbc\n            obtain ⟨f, hf⟩ := hab\n            obtain ⟨g, hg⟩ := hbc\n            refine ⟨f.trans g, ?_⟩\n            intro x y\n            change g (f (a.val x y)) = c.val (g (f x)) (g (f y))\n            rw [hf x y, hg (f x) (f y)] }\n    Nat.card (Quotient iso)\n  let rackProportion : ℕ → ℝ := fun n =>\n    let order := n + 1\n    (count order (fun op => isRack order op ∧ isTwoReductive order op) : ℝ) /\n      (count order (isRack order) : ℝ)\n  let quandleProportion : ℕ → ℝ := fun n =>\n    let order := n + 1\n    let isQuandle := fun op => isRack order op ∧ isIdempotent order op\n    (count order (fun op => isQuandle op ∧ isTwoReductive order op) : ℝ) /\n      (count order isQuandle : ℝ)\n  Filter.Tendsto rackProportion Filter.atTop (nhds (1 : ℝ)) ∧\n    Filter.Tendsto quandleProportion Filter.atTop (nhds (1 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "ed40ca80bda6b3c060446538c56e8ac6ce5dc7ac28491a13f6c02665de642d5c"
+  },
+  "target_id": "proposition"
+}
